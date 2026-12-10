@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fiche de révision – Dissertation et commentaire</title>
+<meta name="claude:search" content="Fiche de révision de français pour la première : méthodologie de la dissertation sur une œuvre étudiée et du commentaire linéaire écrit. Deux onglets avec étapes, plans, introduction, développement, conclusion, exemples sur Le Chevalier de la Charrette et une check-list à cocher. Style cahier à grands carreaux Seyès.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+:root{
+  --paper:#fbfcff; --ink:#1c2757; --soft:#4a5580; --grid:rgba(110,100,200,.14); --grid-strong:rgba(110,100,200,.30);
+  --margin:#d9455f; --hl:#fff2a8; --card:#ffffff; --line:#c9cdea; --accent:#2f4bd6; --ok:#1f8a5b;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  --fh:"Bricolage Grotesque","Trebuchet MS",sans-serif; --fb:"Source Serif 4",Georgia,serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--paper:#12162b;--ink:#e6e9ff;--soft:#a8b0d8;--grid:rgba(150,150,255,.09);--grid-strong:rgba(150,150,255,.18);--margin:#ff6b86;--hl:#5b4e00;--card:#1a1f3a;--line:#363d6b;--accent:#8aa0ff;--ok:#4fd19a}
+}
+:root[data-theme="dark"]{--paper:#12162b;--ink:#e6e9ff;--soft:#a8b0d8;--grid:rgba(150,150,255,.09);--grid-strong:rgba(150,150,255,.18);--margin:#ff6b86;--hl:#5b4e00;--card:#1a1f3a;--line:#363d6b;--accent:#8aa0ff;--ok:#4fd19a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background-color:var(--paper);color:var(--ink);font:18px/1.65 var(--fb);
+  background-image:linear-gradient(var(--grid-strong) 1px,transparent 1px),linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid-strong) 1px,transparent 1px);
+  background-size:100% 32px,100% 8px,32px 100%;background-position:0 0}
+body::before{content:"";position:fixed;inset:0 auto 0 max(12px,calc(50% - 440px));width:2px;background:var(--margin);opacity:.65;pointer-events:none}
+header,main,footer{max-width:820px;margin:0 auto;padding:0 20px 0 36px}
+header{padding-top:44px}
+h1{font:700 clamp(2rem,6vw,3.2rem)/1.05 var(--fh);margin:0 0 10px;letter-spacing:-.02em}
+.sub{color:var(--soft);margin:0 0 26px;max-width:56ch}
+nav{display:flex;gap:8px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;padding:10px 0;background:var(--paper)}
+nav button{font:500 1rem var(--fh);padding:10px 18px;border:2px solid var(--ink);background:var(--card);color:var(--ink);border-radius:8px;cursor:pointer}
+nav button[aria-selected="true"]{background:var(--ink);color:var(--paper)}
+nav button:focus-visible,summary:focus-visible,input:focus-visible+span{outline:3px solid var(--accent);outline-offset:2px}
+section.tab{display:none;padding-bottom:30px}
+section.tab.on{display:block}
+h2{font:700 1.7rem/1.2 var(--fh);margin:44px 0 14px}
+h3{font:700 1.15rem/1.3 var(--fh);margin:22px 0 6px;color:var(--accent)}
+p{margin:0 0 12px}
+mark{background:var(--hl);color:inherit;padding:0 3px;border-radius:2px}
+.box{background:var(--card);border:1.5px solid var(--line);border-left:5px solid var(--accent);border-radius:6px;padding:14px 18px;margin:16px 0}
+.box.warn{border-left-color:var(--margin)}
+.box.ok{border-left-color:var(--ok)}
+.box > :last-child{margin-bottom:0}
+.box b.t{font-family:var(--fh)}
+ul,ol{margin:6px 0 12px;padding-left:22px}
+li{margin:3px 0}
+.time{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+.time div{background:var(--card);border:1.5px solid var(--line);border-radius:6px;padding:10px;text-align:center;font-size:.95rem}
+.time strong{display:block;font:700 1.25rem var(--fh);color:var(--accent)}
+.scroll{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;background:var(--card);font-size:.97rem}
+th,td{border:1.5px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top}
+th{font-family:var(--fh);background:color-mix(in srgb,var(--accent) 12%,var(--card))}
+details{background:var(--card);border:1.5px solid var(--line);border-radius:6px;margin:10px 0;padding:0 16px}
+summary{cursor:pointer;font:500 1.05rem var(--fh);padding:12px 0}
+details[open] summary{border-bottom:1px dashed var(--line);margin-bottom:10px}
+details > :last-child{margin-bottom:14px}
+.plan{margin:6px 0 0}
+.plan .part{font-weight:600}
+.plan ul{list-style:none;padding-left:18px;margin:2px 0 8px}
+.chk{list-style:none;padding:0}
+.chk label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;padding:5px 0}
+.chk input{margin-top:6px;width:18px;height:18px;accent-color:var(--ok);flex:none}
+.chk input:checked+span{text-decoration:line-through;color:var(--soft)}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:6px 0 10px}
+.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .25s}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:640px){.two{grid-template-columns:1fr}.time{grid-template-columns:1fr 1fr}body{font-size:17px}header,main,footer{padding-left:30px}}
+footer{padding-bottom:50px;color:var(--soft);font-size:.9rem}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{nav{display:none}section.tab{display:block!important}body{background-image:none}body::before{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Fiche de révision<br>Dissertation et commentaire</h1>
+  <p class="sub">Les deux exercices d’écrit de français, résumés d’après tes cours : étapes, plans, introduction, développement, conclusion.</p>
+</header>
+<main>
+<nav role="tablist" aria-label="Choisir l’exercice">
+  <button role="tab" id="b-dissertation" aria-selected="true" data-t="dissertation">Dissertation</button>
+  <button role="tab" id="b-commentaire" aria-selected="false" data-t="commentaire">Commentaire</button>
+</nav>
+
+<!-- ============ DISSERTATION ============ -->
+<section class="tab on" id="dissertation" role="tabpanel" aria-labelledby="b-dissertation">
+
+<h2>Le principe</h2>
+<p>La dissertation porte <b>toujours sur un livre étudié en classe</b>. Le sujet est souvent un avis sur le livre, et il faut le <mark>discuter</mark> : dire s’il est vrai, où il est limité, ce qu’on peut corriger. Chaque idée est prouvée par des <b>exemples précis tirés du livre</b>.</p>
+<div class="two">
+  <div class="box"><b class="t">Sujet en question</b><p>« Dans quelle mesure l’amour fait-il de Lancelot un héros ? »</p></div>
+  <div class="box"><b class="t">Sujet en citation</b><p>Un critique donne son avis : « En quoi cette citation éclaire-t-elle votre lecture… ? »</p></div>
+</div>
+
+<h2>Gérer les 4 heures</h2>
+<div class="time">
+  <div><strong>45 min</strong>Analyse du sujet</div>
+  <div><strong>45 min</strong>Idées et plan</div>
+  <div><strong>30 min</strong>Intro et conclusion (brouillon)</div>
+  <div><strong>1h30–2h</strong>Rédaction et relecture</div>
+</div>
+<ul>
+  <li><b>Analyse :</b> je lis le sujet, j’analyse les mots-clés, je le reformule pour trouver les enjeux et l’implicite (« de quoi veut-on me faire parler ? »). Je résume la thèse en une phrase : ce sera ma 1<sup>re</sup> grande partie.</li>
+  <li><b>Idées et plan :</b> je cherche des arguments avec des exemples les plus précis possible. Plan minimum : 2 parties avec 2 sous-parties.</li>
+  <li><b>Intro et conclusion :</b> je les rédige entièrement au brouillon.</li>
+</ul>
+
+<h2>Du sujet au plan</h2>
+<h3>1. Analyser le sujet</h3>
+<p>Je définis les mots du sujet, je vois l’étendue des concepts et comment les appliquer au livre. Souvent, le sujet <b>enferme</b> le livre et réduit la vision qu’on peut en avoir : c’est là qu’un problème se pose.</p>
+
+<h3>2. La problématique</h3>
+<ul>
+  <li>Une <b>seule</b> question (plus on en pose, plus on s’éloigne du sujet), avec une <b>tension</b>.</li>
+  <li>Forme interrogative : <mark>« [Titre du I.] ou bien [titre du III.] ? »</mark> (le III. est notre point de vue, notre thèse).</li>
+  <li>Forme affirmative : « Nous nous attacherons à montrer que [titre du III.] ».</li>
+  <li>Le point d’arrivée est déjà dans la problématique : pas de mystère pour le correcteur.</li>
+  <li><b>Aucune notion absente du sujet.</b> Le III. n’est pas un pas de côté : c’est un approfondissement, un nouvel éclairage, appuyé sur la poétique et l’esthétique de l’auteur. Rien ne sort du chapeau.</li>
+</ul>
+
+<h3>3. Les types de plans possibles</h3>
+<div class="box warn"><p>Une dissertation en trois parties. Pour chacune, choisis parmi ces démarches :</p>
+<ul>
+  <li>Oui, on est d’accord avec le sujet.</li>
+  <li>On montre tout ce qu’il y a de vrai dans le sujet.</li>
+  <li>On montre les limites du sujet.</li>
+  <li>On voit les choses autrement, sous un autre angle.</li>
+  <li>On montre que l’œuvre ou l’auteur poursuit un autre but (subtilité, redéfinir les termes).</li>
+  <li>On essaie de <b>dépasser l’opposition</b> : c’est notre point de vue, notre thèse (partie III).</li>
+</ul></div>
+
+<details>
+<summary>Exemple complet : Lancelot et la démesure</summary>
+<p><i>« Cette démesure du sentiment, qui parfois frôle le grotesque, comme toute démesure, était nécessaire à la vérité de Lancelot. »</i> (Paule Le Rider, 1991)</p>
+<p><b>Analyse en 3 idées :</b> Lancelot a une vérité, incarner l’amour total ; elle ne s’exprime que dans la démesure du sentiment ; cette démesure frôle le grotesque.</p>
+<p><b>Problématique :</b> En quoi la vérité de Lancelot est-elle d’incarner l’amour total à travers des sentiments grotesques, ou bien d’incarner un chevalier non courtois ?</p>
+<div class="plan">
+  <p class="part">I. La vérité de Lancelot : l’amour total à travers des sentiments démesurés, grotesques</p>
+  <ul><li>A. Des situations ridicules à cause de l’amour pour la reine (l’idée la plus évidente)</li><li>B. Un héros à la limite du crédible ?</li><li>C. Représenter l’amour fou (pourquoi, comment ?)</li></ul>
+  <p class="part">II. Ces sentiments ne sont pas toujours grotesques : ils peuvent être héroïques, épiques, chevaleresques</p>
+  <ul><li>A. L’amour source d’exploits épiques</li><li>B. L’amour source de sacrifices héroïques</li></ul>
+  <p class="part">III. Chrétien de Troyes propose un chevalier non courtois</p>
+  <ul><li>A. Un personnage hors du commun</li><li>B. Un chevalier en compétition avec la chevalerie traditionnelle</li><li>C. Un chevalier non courtois, encore un idéal ?</li></ul>
+</div>
+</details>
+
+<h2>Introduction</h2>
+<ol>
+  <li><b>Amorce :</b> j’introduis le thème du sujet ou le genre étudié. L’idéal est une <mark>citation</mark>.</li>
+  <li><b>Analyse du sujet :</b> je recopie le sujet, j’analyse les mots et les concepts, j’en tire des problèmes.</li>
+  <li><b>Problématique :</b> je rassemble mon analyse sous forme de question.</li>
+  <li><b>Annonce du plan :</b> uniquement les grandes parties.</li>
+</ol>
+
+<h2>Développement</h2>
+<div class="box"><b class="t">Les exemples</b>
+<ul><li>Au moins <b>2 exemples par sous-partie</b>, donc au moins 6 par grande partie.</li>
+<li>L’argumentation repose sur des exemples précis et des citations importantes repérées à la lecture.</li>
+<li>Pour chaque exemple : j’explique très rapidement le passage, puis j’explique en quoi il sert mon argumentation.</li></ul></div>
+
+<h3>Comment rédiger une grande partie</h3>
+<ol>
+  <li>Alinéa + phrase qui annonce ce que je vais prouver dans la grande partie.</li>
+  <li>Retour à la ligne + alinéa + phrase d’annonce de la sous-partie A, puis arguments illustrés d’exemples et analyse.</li>
+  <li>Idem pour B, puis pour C.</li>
+  <li><b>Transition :</b> je rappelle ce que je viens de prouver et j’explique en quoi cela mène à la grande partie suivante.</li>
+</ol>
+<div class="box warn"><b class="t">Mise en page :</b> je ne saute <b>jamais</b> de ligne dans une grande partie (retour à la ligne + alinéa entre sous-parties). Je saute des lignes <b>entre</b> les grandes parties.</div>
+
+<h2>Conclusion</h2>
+<ul>
+  <li><b>Rappel des grandes parties :</b> 1 phrase simple et claire par grande partie.</li>
+  <li><b>Ouverture :</b> comparaison sur un point entre le livre ou le sujet et une autre œuvre ou un autre auteur que je connais, que je détaille avec des exemples concrets. Similitude ou différence.</li>
+  <li>L’ouverture fait <mark>5 à 7 lignes</mark>. Si elle ne fait que 2 lignes, mieux vaut ne pas en faire.</li>
+</ul>
+<div class="box ok"><p>« Chez tel auteur, la violence n’est pas traitée de la même façon… » puis un exemple précis.</p></div>
+
+<h2>Résumé du livre épisode par épisode</h2>
+<div class="box warn"><b class="t">Attention :</b> le roman n’est pas découpé en chapitres, c’est un long poème continu (Chrétien de Troyes ne l’a pas terminé, Godefroi de Lagny a écrit la fin). Les titres ci-dessous sont des <b>épisodes</b> : ton édition peut les découper autrement. Chaque épisode peut servir de <mark>sous-partie</mark> ou d’exemple.</div>
+<div class="scroll"><table>
+<tr><th>Épisode</th><th>Ce qui se passe</th><th>Peut servir à prouver…</th></tr>
+<tr><td><b>1. Le défi de Méléagant</b></td><td>À la cour d’Arthur, Méléagant, fils du roi de Gorre, annonce qu’il retient des prisonniers du royaume. Keu, le sénéchal, obtient d’escorter la reine pour l’affronter. Il est vaincu et Guenièvre est enlevée.</td><td>Le point de départ de la quête. La cour d’Arthur et la chevalerie traditionnelle sont impuissantes. <i>(III.B)</i></td></tr>
+<tr><td><b>2. La poursuite</b></td><td>Gauvain part à la recherche de la reine. Un autre chevalier, dont le nom n’est pas révélé (Lancelot), le rejoint. Leurs chevaux sont épuisés.</td><td>Un héros anonyme, hors du commun. <i>(III.A)</i></td></tr>
+<tr><td><b>3. La charrette</b></td><td>Un nain charretier propose à Lancelot de lui dire où est la reine s’il monte dans sa charrette, réservée aux condamnés. Lancelot hésite deux pas puis monte. Gauvain refuse et suit à cheval.</td><td>L’amour passe avant l’honneur ; le sacrifice de la réputation ; l’opposition Gauvain / Lancelot. <i>(I.A, II.B, III.B)</i></td></tr>
+<tr><td><b>4. Le peigne</b></td><td>Lancelot trouve un peigne de Guenièvre avec quelques-uns de ses cheveux. Il les recueille comme des reliques.</td><td>L’idéalisation de la dame, l’amour fou. <i>(I.C)</i></td></tr>
+<tr><td><b>5. Les épreuves du chemin</b></td><td>Lancelot subit plusieurs aventures : un gué où il se laisse abattre en pensant à la reine, un lit périlleux, le tombeau dont il soulève la dalle. <i>(L’ordre varie selon les éditions : vérifie dans la tienne.)</i></td><td>Le héros « distrait » par l’amour (I.A, I.B) et les signes d’élection (II.A, III.A).</td></tr>
+<tr><td><b>6. Le Pont de l’Épée</b></td><td>Pour entrer dans le royaume de Gorre, Lancelot traverse un pont fait d’une lame tranchante, à mains et pieds nus. Il se blesse gravement, mais passe.</td><td>L’exploit épique et la souffrance comme preuve d’amour. <i>(II.A, II.B)</i></td></tr>
+<tr><td><b>7. Les retrouvailles froides</b></td><td>Dans le royaume de Gorre, Guenièvre accueille Lancelot sans chaleur et lui reproche d’avoir hésité avant de monter dans la charrette.</td><td>Une dame exigeante, un amour qui est un service et une soumission. <i>(I.B, III.C)</i></td></tr>
+<tr><td><b>8. La nuit chez la reine</b></td><td>Lancelot force les barreaux de la fenêtre de la reine, se blesse et passe la nuit avec elle. Le lendemain, le sang sur les draps fait accuser Keu, lui aussi blessé.</td><td>Un amour secret et transgressif (adultère), indifférent à la douleur. <i>(I.C, II.B, III.C)</i></td></tr>
+<tr><td><b>9. Le tournoi de Noauz</b></td><td>Prisonnier de Méléagant, Lancelot obtient de participer à un tournoi. Guenièvre lui fait dire de combattre le plus mal possible. Il obéit et se couvre de ridicule, puis il combat au mieux quand elle le lui permet.</td><td>Soumission totale, ridicule, obéissance de vassal. <i>(I.B, II.B, III.C)</i></td></tr>
+<tr><td><b>10. Le combat final</b></td><td>Lancelot affronte de nouveau Méléagant et le vainc. La reine et les prisonniers sont libres. Chrétien de Troyes laisse le roman inachevé, la fin est de Godefroi de Lagny.</td><td>La victoire par l’amour ; l’ambiguïté d’une œuvre à plusieurs auteurs. <i>(II.A, III.C)</i></td></tr>
+</table></div>
+<p>Pour une sous-partie, choisis <b>au moins deux épisodes</b> qui disent la même chose (par exemple I.A : la charrette + le gué ; II.A : le Pont de l’Épée + le tombeau).</p>
+
+<h2>Exemples tirés du Chevalier de la Charrette</h2>
+<p>Une banque d’exemples pour le plan de Lancelot vu plus haut. Chaque épisode est <b>résumé de mémoire</b> : relève les citations exactes (et les vers) dans ton édition avant de les écrire en copie.</p>
+<details open>
+<summary>I. Amour total, sentiments démesurés et grotesques</summary>
+<h3>A. Des situations ridicules à cause de la reine</h3>
+<ul>
+<li><b>La charrette :</b> Lancelot hésite pendant deux pas avant de monter dans la charrette du nain, véhicule des criminels. Il finit par monter, et Guenièvre le lui reproche plus tard. L’amour le pousse à se couvrir de honte, ce qui est comique autant que tragique.</li>
+<li><b>Le gué :</b> plongé dans ses pensées pour la reine, il ne voit pas qu’un chevalier lui interdit le passage, et il est jeté à terre sans avoir réagi. Le héros est battu par distraction amoureuse.</li>
+</ul>
+<h3>B. Un héros à la limite du crédible</h3>
+<ul>
+<li><b>Le tournoi de Noauz :</b> la reine lui fait dire de combattre « au plus mal ». Il obéit, fuit devant les autres chevaliers et devient la risée de tous, puis il combat de nouveau au mieux quand elle le lui permet. Son obéissance est totale, au prix du ridicule.</li>
+<li><b>La transe amoureuse :</b> Lancelot perd conscience du monde réel dès qu’il pense à la reine (le gué en est un exemple). Un chevalier qui oublie qu’il se bat est difficile à croire.</li>
+</ul>
+<h3>C. Représenter l’amour fou</h3>
+<ul>
+<li><b>Le peigne :</b> il trouve un peigne où sont restés des cheveux de Guenièvre et les traite comme des reliques. Il les porte à ses yeux, à ses lèvres, contre son cœur, et les juge plus précieux que n’importe quelle richesse.</li>
+<li><b>L’adoration de la reine :</b> lors de leur nuit, il se prosterne devant elle comme devant une chose sacrée. L’amour prend la forme d’un culte, ce qui explique la démesure.</li>
+</ul>
+</details>
+<details>
+<summary>II. Une démesure héroïque, épique, chevaleresque</summary>
+<h3>A. L’amour source d’exploits épiques</h3>
+<ul>
+<li><b>Le Pont de l’Épée :</b> il traverse une lame tranchante à mains et pieds nus pour rejoindre la reine. Ses blessures sont graves, mais l’amour les lui rend douces : exploit épique et démesure à la fois.</li>
+<li><b>Les épreuves du château :</b> le lit périlleux (une lance enflammée tombe sur lui) et le tombeau dont il soulève la dalle sans effort. Il réussit des épreuves qui conviennent à un élu.</li>
+</ul>
+<h3>B. L’amour source de sacrifices</h3>
+<ul>
+<li><b>Son honneur :</b> monter dans la charrette, c’est renoncer à sa réputation de chevalier pour retrouver la reine.</li>
+<li><b>Son corps et sa gloire :</b> il se laisse blesser sur le Pont de l’Épée et accepte de passer pour un lâche à Noauz, deux sacrifices qui ne lui rapportent aucune gloire.</li>
+</ul>
+</details>
+<details>
+<summary>III. Un chevalier non courtois</summary>
+<h3>A. Un personnage hors du commun</h3>
+<ul>
+<li><b>Un héros sans nom :</b> pendant une grande partie du récit, il est seulement « le chevalier de la charrette ». Son identité est un mystère.</li>
+<li><b>Les signes d’élection :</b> le tombeau, le pont, le lit périlleux prouvent qu’il est destiné à des exploits que d’autres ne peuvent pas accomplir.</li>
+</ul>
+<h3>B. En compétition avec la chevalerie traditionnelle</h3>
+<ul>
+<li><b>Gauvain :</b> il refuse la charrette par honte et choisit une autre route. Il incarne le chevalier modèle, respectueux des convenances, et s’oppose à Lancelot.</li>
+<li><b>Lancelot contre les règles :</b> il place l’amour pour la reine au-dessus de l’honneur, de la réputation et des règles de la chevalerie.</li>
+</ul>
+<h3>C. Un nouvel idéal ?</h3>
+<ul>
+<li>Lancelot obéit à la reine comme un vassal à son seigneur : la fidélité féodale devient la soumission amoureuse. Chrétien de Troyes invente-t-il un nouvel idéal, ou en montre-t-il les excès ?</li>
+<li>Le roman a été laissé inachevé par Chrétien de Troyes, puis terminé par Godefroi de Lagny, ce qui montre l’ambiguïté de l’œuvre.</li>
+</ul>
+</details>
+<div class="box ok"><b class="t">Modèle de paragraphe (I.A)</b><p>Lancelot est ridicule parce qu’il aime : au début du récit, il hésite pendant deux pas avant de monter dans la charrette du nain, véhicule des criminels, alors qu’il poursuit un chevalier qui a enlevé la reine. Cet épisode montre que l’amour entre en conflit avec l’honneur du chevalier. Plus loin, au gué, il se fait désarçonner sans réagir parce qu’il pense à Guenièvre : le héros se laisse battre par ses pensées. Ces deux scènes prouvent que l’amour de Lancelot est si fort qu’il frôle le grotesque.</p></div>
+
+<h2>Check-list dissertation</h2>
+<div class="bar"><i data-bar="dissertation"></i></div>
+<ul class="chk" data-list="dissertation">
+  <li><label><input type="checkbox"><span>J’ai reformulé le sujet et trouvé son implicite.</span></label></li>
+  <li><label><input type="checkbox"><span>Ma problématique est une seule question, avec une tension, sans notion absente du sujet.</span></label></li>
+  <li><label><input type="checkbox"><span>Mon plan a au moins 2 parties de 2 sous-parties, et le III. approfondit au lieu de faire un pas de côté.</span></label></li>
+  <li><label><input type="checkbox"><span>Intro : amorce, analyse du sujet, problématique, annonce du plan (grandes parties seulement).</span></label></li>
+  <li><label><input type="checkbox"><span>Au moins 2 exemples précis par sous-partie, chacun expliqué.</span></label></li>
+  <li><label><input type="checkbox"><span>Une transition entre chaque grande partie, et pas de saut de ligne à l’intérieur d’une partie.</span></label></li>
+  <li><label><input type="checkbox"><span>Conclusion : 1 phrase par partie + ouverture de 5 à 7 lignes.</span></label></li>
+  <li><label><input type="checkbox"><span>Relecture faite (1h30–2h de rédaction prévue).</span></label></li>
+</ul>
+</section>
+
+<!-- ============ COMMENTAIRE ============ -->
+<section class="tab" id="commentaire" role="tabpanel" aria-labelledby="b-commentaire">
+
+<h2>Le principe</h2>
+<p>Le commentaire écrit ressemble beaucoup à l’analyse linéaire de l’oral : on répond à une <b>problématique</b> en étudiant les <b>mouvements</b> du texte. Mais à l’écrit, c’est plus développé et structuré : <mark>chaque mouvement contient des sous-parties</mark>.</p>
+<div class="scroll"><table>
+  <tr><th></th><th>Analyse linéaire (oral)</th><th>Commentaire linéaire (écrit)</th></tr>
+  <tr><td><b>Mouvements</b></td><td>M1, M2, M3 avec leurs lignes</td><td>Les mêmes mouvements</td></tr>
+  <tr><td><b>Observations</b></td><td>Faites <b>au fil du texte</b></td><td><b>Pas</b> au fil du texte : réparties en 2 ou 3 sous-parties par mouvement</td></tr>
+  <tr><td><b>Exemple M1</b></td><td>Une rencontre mystérieuse (l. 1 à 7)</td><td>A. Un personnage mystérieux (le nain, son apparence, le manque d’information) ; B. Un défi étrange (le dialogue, la proposition, ce qu’elle implique)</td></tr>
+</table></div>
+
+<h2>Comprendre le texte</h2>
+<ul>
+  <li>Texte inconnu : je le lis <b>plusieurs fois</b>.</li>
+  <li>Je comprends bien le sens (ce qu’il se passe) <b>avant</b> de passer à l’interprétation.</li>
+  <li>Je résume en une phrase simple ce qu’il se passe.</li>
+</ul>
+
+<h3>Trouver la problématique : ce qui pose problème</h3>
+<p>Le texte pose problème : des choses ne vont pas ensemble, ou sont étonnantes. Je dois l’expliquer.</p>
+<div class="scroll"><table>
+  <tr><th>Texte classique, habituel</th><th>Mon texte</th></tr>
+  <tr><td>Une scène de rencontre…</td><td>…mais on n’a aucune information.</td></tr>
+  <tr><td>La description réaliste d’un paysage…</td><td>…mais il y a du fantastique dedans.</td></tr>
+  <tr><td>Un chevalier qui court après une princesse…</td><td>…mais il doit se déshonorer.</td></tr>
+  <tr><td>Le titre du poème…</td><td>…mais le contenu est l’inverse de ce qu’annonçait le titre.</td></tr>
+</table></div>
+
+<h3>Grille de lecture</h3>
+<ul>
+  <li><b>Genre :</b> roman, théâtre, poésie, texte argumentatif.</li>
+  <li><b>Ce qu’il se passe</b> et <b>le but de l’auteur</b> : convaincre ? décrire un paysage (quoi, comment) ? présenter un personnage ? écrire un combat ? un moment spécial ?</li>
+  <li><b>Tonalités :</b> pathétique, épique, tragique, comique, satirique, fantastique, réaliste.</li>
+</ul>
+
+<details>
+<summary>Les procédés d’écriture à repérer</summary>
+<div class="two">
+<ul>
+  <li><b>Type de texte :</b> récit, description, portrait, dialogue, discours oratoire, introspection.</li>
+  <li><b>Visée :</b> informer, dénoncer, se moquer, faire réagir, rendre hommage, dire ses émotions.</li>
+  <li><b>Tonalités :</b> tragique, pathétique, lyrique, épique, comique, ironique, polémique, fantastique, merveilleux.</li>
+  <li><b>Cadre spatio-temporel</b> (où, quand) et <b>situation d’énonciation</b> (qui parle, à qui).</li>
+  <li><b>Thème</b> (ce dont on parle) et <b>thèse</b> (ce qu’on en dit).</li>
+  <li><b>Structure :</b> mouvements, connecteurs logiques, chronologie.</li>
+</ul>
+<ul>
+  <li><b>Narrateur :</b> focalisation (interne, externe, omnisciente), implication du narrateur ou de l’auteur.</li>
+  <li><b>Niveaux de langue :</b> familier, courant, soutenu.</li>
+  <li><b>Lexique :</b> champs lexicaux, mélioratif ou péjoratif.</li>
+  <li><b>Temps verbaux :</b> lesquels, et pourquoi ?</li>
+  <li><b>Rythme des phrases :</b> longueur, ponctuation.</li>
+  <li><b>Types et formes de phrases :</b> déclarative, interrogative, injonctive ; négative, exclamative, emphatique, impersonnelle, passive.</li>
+  <li><b>Figures de style :</b> toujours les analyser et expliquer l’effet produit.</li>
+</ul>
+</div>
+</details>
+
+<h2>Introduction</h2>
+<ol>
+  <li><b>Amorce :</b> j’introduis le thème ou le genre du texte étudié.</li>
+  <li><b>Description du texte</b> qui amène au problème : c’est l’étape <mark>la plus longue</mark> de l’intro. Je <b>décris</b> le texte (je ne le résume pas) et je montre qu’un problème se pose.</li>
+  <li><b>Problématique :</b> question directe (« En quoi… ? ») ou indirecte (« Nous allons nous demander en quoi… »).</li>
+  <li><b>Annonce du plan :</b> uniquement les grandes parties (les mouvements).</li>
+</ol>
+
+<h2>Développement</h2>
+<div class="box">
+<ol>
+  <li>1 phrase pour annoncer ce que je vais prouver dans le <b>mouvement</b> (retour à la ligne + alinéa).</li>
+  <li>1 phrase d’annonce de la sous-partie <b>A</b> (sans retour à la ligne), puis je rédige mon <b>tableau CPI</b> (Citation, Procédé, Interprétation). À la fin : retour à la ligne + alinéa.</li>
+  <li>Idem pour <b>B</b>, puis pour <b>C</b>.</li>
+  <li>À la fin de la sous-partie C : <b>saut de ligne</b>, et je passe au mouvement suivant.</li>
+</ol></div>
+<div class="box warn"><b class="t">Retiens :</b> retour à la ligne + alinéa entre les sous-parties, <b>saut de ligne</b> entre les mouvements.</div>
+
+<h2>Conclusion</h2>
+<ul>
+  <li><b>Rappel des grandes parties :</b> ce que j’ai prouvé dans mes mouvements.</li>
+  <li><b>Ouverture :</b> je compare avec une autre œuvre sur un point précis et j’explique les similitudes ou les différences.</li>
+</ul>
+<div class="two">
+  <div class="box warn"><b class="t">À ne pas faire</b><p>« Nous pouvons comparer ce texte du <i>Chevalier de la Charrette</i> avec <i>Thérèse Raquin</i> de Zola. » (aucun point de comparaison, aucun développement)</p></div>
+  <div class="box ok"><b class="t">À faire</b><p>Comparer le traitement de l’amour et de la sexualité : chez Chrétien de Troyes, la passion est idéale et le corps presque absent ; chez Zola, le corps est déterminant et l’amour n’est qu’une pulsion parmi d’autres.</p></div>
+</div>
+
+<h2>Exemple d’application : la scène de la charrette</h2>
+<p>Sur l’épisode où Lancelot rencontre le nain, hésite, puis monte dans la charrette (résumé de mémoire, vérifie les lignes dans ton édition).</p>
+<div class="box"><b class="t">Problématique :</b> En quoi cette rencontre mystérieuse annonce-t-elle un héros hors du commun ?</div>
+<div class="scroll"><table>
+<tr><th>Mouvement</th><th>Sous-parties possibles</th></tr>
+<tr><td><b>M1.</b> Une rencontre mystérieuse</td><td>A. Un personnage mystérieux (le nain charretier, son apparence, le manque d’information) ; B. Un défi étrange (la proposition de monter dans la charrette et ce qu’elle implique pour le chevalier)</td></tr>
+<tr><td><b>M2.</b> Une hésitation dramatique</td><td>A. Un dilemme intérieur (Amour et Raison se parlent) ; B. Des conséquences dramatiques (commentaires du narrateur, annonce de la suite du roman)</td></tr>
+<tr><td><b>M3.</b> Deux chevaliers opposés</td><td>A. Gauvain, qui refuse la honte ; B. Lancelot, qui l’accepte pour retrouver la reine</td></tr>
+</table></div>
+<h3>Exemple de tableau CPI (M2, sous-partie A)</h3>
+<div class="scroll"><table>
+<tr><th>Citation</th><th>Procédé</th><th>Interprétation</th></tr>
+<tr><td>Le dialogue où Raison déconseille de monter et Amour le demande</td><td>Personnification de Raison et d’Amour, dialogue</td><td>Le conflit intérieur du héros est mis en scène comme une discussion : Lancelot est partagé entre honneur et amour.</td></tr>
+<tr><td>Les « deux pas » d’hésitation avant de monter</td><td>Précision temporelle, rythme</td><td>L’hésitation est brève mais décisive : elle montre à la fois la honte et la force de son amour.</td></tr>
+<tr><td>La remarque du narrateur sur la honte de la charrette</td><td>Intervention du narrateur</td><td>Elle fait comprendre au lecteur l’enjeu du geste de Lancelot et annonce le reproche de la reine.</td></tr>
+</table></div>
+<p>Dans ton édition, recopie à la place des descriptions la <b>citation exacte</b> (entre guillemets, avec les lignes).</p>
+
+<h2>Check-list commentaire</h2>
+<div class="bar"><i data-bar="commentaire"></i></div>
+<ul class="chk" data-list="commentaire">
+  <li><label><input type="checkbox"><span>J’ai lu le texte plusieurs fois et je sais résumer ce qu’il s’y passe en une phrase.</span></label></li>
+  <li><label><input type="checkbox"><span>J’ai trouvé ce qui pose problème (ce qui ne va pas ensemble) et formulé la problématique.</span></label></li>
+  <li><label><input type="checkbox"><span>Intro : amorce, description longue du texte (pas un résumé), problématique, annonce des mouvements.</span></label></li>
+  <li><label><input type="checkbox"><span>Chaque mouvement a 2 ou 3 sous-parties, et mes observations ne suivent pas le texte ligne à ligne.</span></label></li>
+  <li><label><input type="checkbox"><span>Chaque figure ou procédé cité est expliqué (effet produit).</span></label></li>
+  <li><label><input type="checkbox"><span>Retour à la ligne entre sous-parties, saut de ligne entre mouvements.</span></label></li>
+  <li><label><input type="checkbox"><span>Conclusion : rappel des mouvements + ouverture comparée et détaillée.</span></label></li>
+</ul>
+</section>
+</main>
+<footer>D’après les cours : « Méthodologie de la dissertation », « Rappel dissertation (4h) » et « Méthodologie du commentaire ».</footer>
+
+<script>
+(function(){
+  var tabs=document.querySelectorAll('nav button'), panels=document.querySelectorAll('section.tab');
+  function show(id){
+    if(id!=='dissertation'&&id!=='commentaire')id='dissertation';
+    panels.forEach(function(p){p.classList.toggle('on',p.id===id)});
+    tabs.forEach(function(b){b.setAttribute('aria-selected',String(b.dataset.t===id))});
+    window.scrollTo(0,0);
+  }
+  tabs.forEach(function(b){b.addEventListener('click',function(){
+    var id=b.dataset.t;
+    try{history.replaceState(null,'','#'+id)}catch(e){location.hash=id}
+    show(id);
+  })});
+  window.addEventListener('hashchange',function(){show(location.hash.slice(1))});
+  show(location.hash.slice(1));
+  document.querySelectorAll('[data-list]').forEach(function(ul){
+    var bar=document.querySelector('[data-bar="'+ul.dataset.list+'"]');
+    var boxes=ul.querySelectorAll('input');
+    function upd(){var n=0;boxes.forEach(function(c){if(c.checked)n++});bar.style.width=(100*n/boxes.length)+'%'}
+    boxes.forEach(function(c){c.addEventListener('change',upd)});
+    upd();
+  });
+})();
+</script>
+</body>
+</html>
